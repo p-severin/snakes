@@ -1,6 +1,6 @@
 import logging
+
 import numpy as np
-import matplotlib.pyplot as plt
 
 from utils.image import ImageHelper
 
@@ -42,10 +42,12 @@ class Predictor:
                 predicted_tile = self.predict(tile)
                 x_pos = x * self.stride
                 y_pos = y * self.stride
-                predicted_no_snake[y_pos: y_pos + self.tile_size[0], x_pos: x_pos + self.tile_size[1]] += predicted_tile[0][0]
-                predicted_cobra[y_pos: y_pos + self.tile_size[0], x_pos: x_pos + self.tile_size[1]] += predicted_tile[0][1]
-                predicted_python[y_pos: y_pos + self.tile_size[0], x_pos: x_pos + self.tile_size[1]] += predicted_tile[0][2]
-                image_overlap_matrix[y_pos: y_pos + self.tile_size[0], x_pos: x_pos + self.tile_size[1]] += 1
+                y_slice = slice(y_pos, y_pos + self.tile_size[0])
+                x_slice = slice(x_pos, x_pos + self.tile_size[1])
+                predicted_no_snake[y_slice, x_slice] += predicted_tile[0][0]
+                predicted_cobra[y_slice, x_slice] += predicted_tile[0][1]
+                predicted_python[y_slice, x_slice] += predicted_tile[0][2]
+                image_overlap_matrix[y_pos : y_pos + self.tile_size[0], x_pos : x_pos + self.tile_size[1]] += 1
 
         image_overlap_matrix[image_overlap_matrix == 0] = 1
         predicted_no_snake /= image_overlap_matrix
@@ -59,16 +61,16 @@ class Predictor:
         indian_rock_python = []
         original = []
         for snake_type in self.data.species:
-            for image in self.data.X_image[snake_type]['test']:
+            for image in self.data.X_image[snake_type]["test"]:
                 predictions = self.predict_image(image)
                 no_snake.append(predictions[0])
                 king_cobra.append(predictions[1])
                 indian_rock_python.append(predictions[2])
                 original.append(predictions[3])
-        self.data.predictions['no_snake'] = np.array(no_snake, np.float32)
-        self.data.predictions['king_cobra'] = np.array(king_cobra, np.float32)
-        self.data.predictions['indian_rock_python'] = np.array(indian_rock_python, np.float32)
-        self.data.predictions['original'] = np.array(original, np.uint8)
+        self.data.predictions["no_snake"] = np.array(no_snake, np.float32)
+        self.data.predictions["king_cobra"] = np.array(king_cobra, np.float32)
+        self.data.predictions["indian_rock_python"] = np.array(indian_rock_python, np.float32)
+        self.data.predictions["original"] = np.array(original, np.uint8)
 
     def predict_unknown_images(self, image):
         no_snake = []
@@ -82,7 +84,3 @@ class Predictor:
         indian_rock_python.append(predictions[2])
         original.append(predictions[3])
         return (no_snake, king_cobra, indian_rock_python, original)
-
-
-
-
