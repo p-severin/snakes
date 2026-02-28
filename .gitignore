@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+
+# Environment variables
+.env
+
+# Tools
+.ruff_cache/
+.mypy_cache/
+.pyright/
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# Project
+output/

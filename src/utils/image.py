@@ -1,9 +1,9 @@
-from PIL import Image, ImageEnhance
+from typing import Union
+
 import numpy as np
 import scipy.ndimage.interpolation as interpolation
-from scipy.misc import imresize
+from PIL import Image, ImageEnhance
 from scipy.ndimage import sobel
-from typing import Union
 
 MASK_COLOR = (255, 0, 220)
 
@@ -57,9 +57,7 @@ class ImageHelper:
 
     @staticmethod
     def rotate_image(image, angle):
-        colors = {'r': 255,
-                  'g': 0,
-                  'b': 220}
+        colors = {"r": 255, "g": 0, "b": 220}
         sorted_colors = sorted(colors.keys(), reverse=True)
         image_array = np.array(image)
         image_shape = image_array.shape
@@ -89,7 +87,7 @@ class ImageHelper:
         tiles = []
         for y_pos in range(0, int(image_size[0]), stride):
             for x_pos in range(0, int(image_size[1]), stride):
-                tile = image[y_pos:y_pos + tile_size[0], x_pos: x_pos + tile_size[1]]
+                tile = image[y_pos : y_pos + tile_size[0], x_pos : x_pos + tile_size[1]]
                 if tile.shape[0] == tile_size[0] and tile.shape[1] == tile_size[1]:
                     tiles.append(tile)
         return tiles
@@ -98,13 +96,15 @@ class ImageHelper:
     def get_tile_from_image(image, x_pos, y_pos, tile_size):
         assert image.shape[0] >= x_pos + tile_size[0]
         assert image.shape[1] >= y_pos + tile_size[1]
-        tile = image[x_pos:x_pos + tile_size[0], y_pos: y_pos + tile_size[1]]
+        tile = image[x_pos : x_pos + tile_size[0], y_pos : y_pos + tile_size[1]]
         return tile
 
     @staticmethod
     def resize_image(image, size):
-        resized_image = imresize(image, size, interp='bicubic')
-        return resized_image
+        if isinstance(image, np.ndarray):
+            image = Image.fromarray(image)
+        pil_image = image.resize((size[1], size[0]), Image.BICUBIC)
+        return np.array(pil_image)
 
     # Takes a free-form-selected image.
     # Returns int: 1 or 0 corresponding to 'snake' and 'not snake' respectively,
@@ -133,16 +133,15 @@ class ImageHelper:
     def get_snake_number(cls, image, snake_type):
         exists = cls.check_if_snake_exists(image)
         if exists:
-            if snake_type == 'king_cobra':
+            if snake_type == "king_cobra":
                 return 1
-            elif snake_type == 'indian_rock_python':
+            elif snake_type == "indian_rock_python":
                 return 2
         else:
             return 0
 
     @staticmethod
-    def blend_images(img1: Union[np.ndarray, Image.Image],
-                     img2: Union[np.ndarray, Image.Image], alpha: float):
+    def blend_images(img1: Union[np.ndarray, Image.Image], img2: Union[np.ndarray, Image.Image], alpha: float):
 
         if isinstance(img1, np.ndarray):
             img1 = Image.fromarray(img1)

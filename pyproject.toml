@@ -1,0 +1,46 @@
+[project]
+name = "snakes"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "tensorflow",
+    "numpy",
+    "scipy",
+    "pillow",
+    "matplotlib",
+    "scikit-learn",
+    "ipython",
+]
+
+[dependency-groups]
+dev = ["ruff", "pyright"]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.pyright]
+typeCheckingMode = "basic"
+pythonVersion = "3.12"
+venvPath = "."
+venv = ".venv"
+reportArgumentType = false
+reportAttributeAccessIssue = false
+reportOptionalSubscript = false
+reportOptionalMemberAccess = false
+reportOptionalCall = false
+reportOperatorIssue = false
+reportCallIssue = false
+reportIndexIssue = false
+reportInvalidTypeForm = false
