@@ -33,7 +33,8 @@ def run(training=True):
     tile_size = (64, 64)
     stride = 8
     threshold = 0.5
-    model_path = "../repository/models/snake_piotr2.model"
+    project_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    model_path = os.path.join(project_root, "output/detection/snake_detection.keras")
 
     logger.info("Loading dataset")
     dataset = Dataset(num_training_images, num_test_images)
@@ -61,23 +62,25 @@ def run(training=True):
         logger.debug("Proportion of snake to not-snake in %s set: %.2f to %.2f", subset, *proportions)
 
     model = Model(dataset, model_path)
-    if training:
-        logger.info("Creating model")
-        model.create(tile_size)
+    logger.info("Creating model")
+    model.create(tile_size)
+
+    if not training:
+        if os.path.exists(model_path):
+            logger.info("Loading saved model weights")
+            model.load()
+        else:
+            logger.warning("No saved model found at %s, using untrained model", model_path)
+    else:
         logger.info("Training model")
         model.train(epochs=1, verbose=1)
         logger.info("Saving model")
         model.save()
-    else:
-        logger.info("Loading model")
-        model.load()
-    # model.evaluate()
-    results = model.predict(verbose=1)
 
-    # pass tiles of one image to this
+    results = model.predict(verbose=1)
     heatmap, result_image = dataset.get_heatmap(dataset.original[-1], results, 0.90)
 
 
 if __name__ == "__main__":
     # compare_rotations()
-    run(training=False)
+    run(training=True)

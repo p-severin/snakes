@@ -34,7 +34,7 @@ class Plotter:
         plt.tight_layout()
         if save:
             plt.savefig(
-                "{}{}.{}".format(self.MAIN_DIRECTORY + "/repo/visuals/predictions/", "test_image", "png"),
+                "{}{}.{}".format(self.MAIN_DIRECTORY + "/output/visuals/predictions/", "test_image", "png"),
                 bbox_inches="tight",
             )
             plt.close()
@@ -66,7 +66,7 @@ class Plotter:
 
                 plt.tight_layout()
                 if save:
-                    path = f"{self.MAIN_DIRECTORY}/repo/visuals/predictions/{snake_type}_{i}.png"
+                    path = f"{self.MAIN_DIRECTORY}/output/visuals/predictions/{snake_type}_{i}.png"
                     plt.savefig(path, bbox_inches="tight")
                     plt.close()
                 else:
@@ -101,7 +101,7 @@ class Plotter:
 
             if save:
                 plt.savefig(
-                    "{}{}.{}".format(self.MAIN_DIRECTORY + "/repo/visuals/is_snake_or_not/", str(i), "png"),
+                    "{}{}.{}".format(self.MAIN_DIRECTORY + "/output/visuals/is_snake_or_not/", str(i), "png"),
                     bbox_inches="tight",
                 )
                 plt.close()

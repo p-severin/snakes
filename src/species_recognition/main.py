@@ -6,7 +6,6 @@ import matplotlib
 import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image
-from scipy.misc import imresize
 
 from species_recognition.data import Data
 from species_recognition.neural_network import NetworkModel
@@ -35,7 +34,7 @@ HOW_MANY_IMAGES_USED = -1
 HOW_MANY_ROTATED_IMAGES = 5
 ImageHelper.PINK_THRESHOLD = 0.15
 
-prepare_data = False
+prepare_data = True
 save_data = False
 load_data = False
 load_model = True
@@ -60,8 +59,8 @@ predictor = Predictor(main_directory=MAIN_DIRECTORY, model=model, data=data, til
 plotter = Plotter(main_directory=MAIN_DIRECTORY, dataset=data, predictor=predictor)
 
 test_images = [
-    imresize(np.array(Image.open(path)), size=(512, 512, 3))
-    for path in glob.glob("/home/pseweryn/Projects/Snakes/repo/test_images/*")
+    np.array(Image.open(path).resize((512, 512)))
+    for path in glob.glob(os.path.join(MAIN_DIRECTORY, "data/test_images/*"))
 ]
 
 
@@ -113,7 +112,7 @@ def recreate_image_with_classification():
     plt.axis("off")
     plt.title("Snake position prediction with tiles")
     # plt.show()
-    plt.savefig("{}{}.{}".format(MAIN_DIRECTORY + "/repo/visuals/", "ground_truth", "png"), bbox_inches="tight")
+    plt.savefig("{}{}.{}".format(MAIN_DIRECTORY + "/output/visuals/", "ground_truth", "png"), bbox_inches="tight")
     plt.close()
 
 

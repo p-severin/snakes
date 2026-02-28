@@ -47,10 +47,10 @@ class Data:
         self.predictions = {"no_snake": [], "king_cobra": [], "indian_rock_python": [], "original": []}
         self.original_files_paths = {key: {} for key in species}
         self.free_form_files_paths = {key: {} for key in species}
-        self.original_files_directory = {key: self.MAIN_DIRECTORY + "/repo/" + key + "/original/" for key in species}
-        self.free_form_files_directory = {key: self.MAIN_DIRECTORY + "/repo/" + key + "/extracted/" for key in species}
+        self.original_files_directory = {key: self.MAIN_DIRECTORY + "/data/" + key + "/original/" for key in species}
+        self.free_form_files_directory = {key: self.MAIN_DIRECTORY + "/data/" + key + "/extracted/" for key in species}
         self.label_encoder = LabelEncoder()
-        self.one_hot_encoder = OneHotEncoder(sparse=False)
+        self.one_hot_encoder = OneHotEncoder(sparse_output=False)
 
     def __get_paths_for_images_in_both_folders(self, snake_type):
         original_files = os.listdir(self.original_files_directory[snake_type])
@@ -221,7 +221,7 @@ class Data:
             self.__data_to_numpy_array(subset)
 
     def save_npz(self):
-        fn = "./repo/datasets/snakes.npz"
+        fn = "./output/datasets/snakes.npz"
         logger.info("Saving dataset to: {}".format(fn))
         np.savez_compressed(
             file=fn,
@@ -232,7 +232,7 @@ class Data:
         )
 
     def save_npz_results(self):
-        fn = "./repo/datasets/snakes_results.npz"
+        fn = "./output/datasets/snakes_results.npz"
         logger.info("Saving dataset to: {}".format(fn))
         np.savez_compressed(
             file=fn,
@@ -243,7 +243,7 @@ class Data:
         )
 
     def load_npz(self):
-        fn = "./repo/datasets/snakes.npz"
+        fn = "./output/datasets/snakes.npz"
         logger.info("Loading dataset from: {}".format(fn))
         loaded_data = np.load(fn)
         self.X["train"] = loaded_data["X_train"]

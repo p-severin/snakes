@@ -12,9 +12,9 @@ logger = logging.getLogger("pythons")
 
 
 class Dataset:
-    _PROJECT_DIRECTORY = "/home/snake_detection/snake-distinction"
-    ORIGINAL_DATASET_DIRECTORY = os.path.join(_PROJECT_DIRECTORY, "repository/indian_rock_python/original")
-    EXTRACTED_DATASET_DIRECTORY = os.path.join(_PROJECT_DIRECTORY, "repository/indian_rock_python/extracted")
+    _PROJECT_DIRECTORY = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    ORIGINAL_DATASET_DIRECTORY = os.path.join(_PROJECT_DIRECTORY, "data/indian_rock_python/original")
+    EXTRACTED_DATASET_DIRECTORY = os.path.join(_PROJECT_DIRECTORY, "data/indian_rock_python/extracted")
     NUM_DATASET_IMAGES = 22
     INPUT_SIZE = (512, 512, 3)
 
@@ -40,11 +40,11 @@ class Dataset:
 
         if dataset == "original":
             paths = os.listdir(self.ORIGINAL_DATASET_DIRECTORY)
-            paths.sort(key=lambda x: int(x.split("_")[0]))
+            paths.sort(key=lambda x: int(os.path.splitext(x)[0].split("_")[0]))
             paths = [os.path.join(self.ORIGINAL_DATASET_DIRECTORY, path) for path in paths]
         else:
             paths = os.listdir(self.EXTRACTED_DATASET_DIRECTORY)
-            paths.sort(key=lambda x: int(x.split("_")[0]))
+            paths.sort(key=lambda x: int(os.path.splitext(x)[0].split("_")[0]))
             paths = [os.path.join(self.EXTRACTED_DATASET_DIRECTORY, path) for path in paths]
 
         assert len(paths) == self.NUM_DATASET_IMAGES

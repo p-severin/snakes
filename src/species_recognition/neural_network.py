@@ -55,8 +55,8 @@ class NetworkModel:
         #                                                   y=self.dataset.y['train'])
         # logger.info('CLASS_WEIGHTS: {}'.format(class_weights))
 
-        file_path = self.MAIN_DIRECTORY + "/repo/models/snake_model_{epoch:02d}_{val_categorical_accuracy:.2f}.model"
-        # file_path = self.MAIN_DIRECTORY + '/repo/models/snake_model.model'
+        file_path = self.MAIN_DIRECTORY + "/output/recognition/snake_model_{epoch:02d}_{val_categorical_accuracy:.2f}.keras"
+        # file_path = self.MAIN_DIRECTORY + '/output/recognition/snake_model.h5'
         checkpoint = ModelCheckpoint(
             filepath=file_path,
             monitor="val_categorical_accuracy",
@@ -87,11 +87,11 @@ class NetworkModel:
         plt.show()
 
     def save_model(self):
-        fn = self.MAIN_DIRECTORY + "/repo/models/snake_model.model"
+        fn = self.MAIN_DIRECTORY + "/output/recognition/snake_model.keras"
         logger.info("Model saved to file: {}".format(fn))
         self.model.save(fn)
 
     def load_model(self):
-        fn = self.MAIN_DIRECTORY + "/repo/models/snake_model_03_0.78.model"
+        fn = self.MAIN_DIRECTORY + "/output/recognition/snake_model_03_0.78.keras"
         logger.info("Model loaded from file: {}".format(fn))
         self.model = load_model(fn)

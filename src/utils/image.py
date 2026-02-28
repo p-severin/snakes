@@ -3,7 +3,6 @@ from typing import Union
 import numpy as np
 import scipy.ndimage.interpolation as interpolation
 from PIL import Image, ImageEnhance
-from scipy.misc import imresize
 from scipy.ndimage import sobel
 
 MASK_COLOR = (255, 0, 220)
@@ -102,8 +101,10 @@ class ImageHelper:
 
     @staticmethod
     def resize_image(image, size):
-        resized_image = imresize(image, size, interp="bicubic")
-        return resized_image
+        if isinstance(image, np.ndarray):
+            image = Image.fromarray(image)
+        pil_image = image.resize((size[1], size[0]), Image.BICUBIC)
+        return np.array(pil_image)
 
     # Takes a free-form-selected image.
     # Returns int: 1 or 0 corresponding to 'snake' and 'not snake' respectively,

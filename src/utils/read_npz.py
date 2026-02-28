@@ -2,7 +2,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 if __name__ == "__main__":
-    file_path = "../repo/datasets/snakes_results.npz"
+    file_path = "output/datasets/snakes_results.npz"
     loaded = np.load(file_path)
     for key in loaded.keys():
         print(key + ": " + str(loaded[key].shape))
